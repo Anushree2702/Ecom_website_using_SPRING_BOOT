@@ -3,7 +3,7 @@
 	th:replace="~{base::layout(~{::section})}">
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Ecom website</title>
 </head>
 <body>
 	<section>
@@ -41,18 +41,22 @@
 		<!--< Start Category Module -->
 		<div class="container">
 			<div class="row">
-				<p class="text-center fs-4">Category</p>
-				<div class="col-md-2" th:each="c:${category}">
-					<div
-						class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
-						<div class="card-body text-center">
-							<img th:src="@{'img/category_img/'+${c.imageName}}" width="65%" height="140px"><br>
-							<a th:href="@{'/products?category='+${c.name}}" class="text-decoration-none">[[${c.name}]]</a>
-						</div>
-					</div>
+				<p class="text-center fs-4"> SHOP BY CATEGORY</p>
+				<div class="col-md-2 text-center" th:each="c : ${category}">
+    <img 
+        th:src="@{'img/category_img/' + ${c.imageName}}" 
+        style="width: 140px; height: 140px; object-fit: cover; border-radius: 8px;"
+        alt="Category Image"
+    ><br>
+    <a th:href="@{'/products?category=' + ${c.name}}" class="text-decoration-none">
+        [[${c.name}]]
+    </a>
+</div>
+
 				</div>
 
-				<!-- <div class="col-md-2">
+				<!--
+				<div class="col-md-2">
 					<div
 						class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
 						<div class="card-body text-center">
@@ -60,10 +64,9 @@
 							<p>Beauty</p>
 						</div>
 					</div>
-				</div> -->
+				</div> 
 
-
-				<!-- <div class="col-md-2">
+				 <div class="col-md-2">
 					<div
 						class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
 						<div class="card-body text-center">
@@ -72,8 +75,8 @@
 						</div>
 					</div>
 				</div>
- -->
-				<!-- <div class="col-md-2">
+
+				 <div class="col-md-2">
 					<div
 						class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
 						<div class="card-body text-center">
@@ -81,10 +84,8 @@
 							<p>Laptop</p>
 						</div>
 					</div>
-				</div> -->
-
-
-			<!-- 	<div class="col-md-2">
+				</div> 
+				 	<div class="col-md-2">
 					<div
 						class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
 						<div class="card-body text-center">
@@ -92,9 +93,9 @@
 							<p>Mobile</p>
 						</div>
 					</div>
-				</div> -->
+				</div> 
 
-				<!-- <div class="col-md-2">
+				 <div class="col-md-2">
 					<div
 						class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
 						<div class="card-body text-center">
@@ -103,11 +104,12 @@
 							<p>Grocery</p>
 						</div>
 					</div>
-				</div> -->
+				</div> 
 
 
 			</div>
 		</div>
+		-->
 		<!-- End Category Module -->
 
 
@@ -117,18 +119,22 @@
 			<div class="row">
 				<p class="text-center fs-4">Latest Product</p>
 
-				<div class="col-md-3" th:each="p:${products}">
-					<div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
-						<div class="card-body text-center">
-							<img alt="" th:src="@{'img/product_img/'+${p.image}}" class="" width="65%"
-								height="140px">
-							<p class="text-center"><a th:href="@{'/product/'+${p.id}}" class="text-decoration-none">[[${p.title}]]</a></p>
-						</div>
-					</div>
+				<div class="col-md-3 text-center" th:each="p : ${products}">
+    <img 
+        alt="Product Image" 
+        th:src="@{'img/product_img/' + ${p.image}}" 
+        style="width: 150px; height: 150px; object-fit: cover; border-radius: 8px;"
+    >
+    <p>
+        <a th:href="@{'/product/' + ${p.id}}" class="text-decoration-none">
+            [[${p.title}]]
+        </a>
+    </p>
+</div>
 				</div>
 
-
-			<!-- 	<div class="col-md-3">
+<!--
+			 	<div class="col-md-3">
 					<div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
 						<div class="card-body text-center">
 							<img alt="" src="img/product_img/laptop.jpg" class="" width="65%"
@@ -156,7 +162,8 @@
 							<p class="text-center">HP Laptop</p>
 						</div>
 					</div>
-				</div> -->
+				</div> 
+			-->
 
 			</div>
 		</div>
